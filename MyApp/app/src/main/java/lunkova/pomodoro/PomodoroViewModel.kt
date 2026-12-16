@@ -13,6 +13,8 @@ import lunkova.pomodoro.Timer.TimerProgress
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.CompletableDeferred
 import lunkova.pomodoro.data.StateSession
+import lunkova.pomodoro.data.UserProgress
+import lunkova.pomodoro.data.rewardXp
 
 class PomodoroViewModel(app: Application): AndroidViewModel(app) {
     private val _timer = MutableStateFlow(TimerProgress())
@@ -85,7 +87,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
 
             enqueueSave(
                 SavedSession(
-                    userChooseTimer = _timer.value.userTimer,
+                    userChooseTimer = _timer.value.durationMinutes,
                     remainingOnSaveMillis = remaining,
                     finishSession = finishRestoreTime,
                     stateSession = StateSession.RUNNING
@@ -129,7 +131,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
                         ).coerceAtLeast(0L)
 
                 _timer.value = TimerProgress(
-                    userTimer = saved.userChooseTimer,
+                    durationMinutes = saved.userChooseTimer,
                     remainingMillis = remaining,
                     stateSession = StateSession.RUNNING
                 )
@@ -148,7 +150,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
 
             StateSession.PAUSED -> {
                 _timer.value = TimerProgress(
-                    userTimer = saved.userChooseTimer,
+                    durationMinutes = saved.userChooseTimer,
                     remainingMillis = saved.remainingOnSaveMillis,
                     stateSession = StateSession.PAUSED
                 )
@@ -156,7 +158,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
 
             StateSession.COMPLETED -> {
                 _timer.value = TimerProgress(
-                    userTimer = saved.userChooseTimer,
+                    durationMinutes = saved.userChooseTimer,
                     remainingMillis = 0L,
                     stateSession = StateSession.COMPLETED
                 )
@@ -175,7 +177,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
 
                 enqueueSave(
                     SavedSession(
-                        userChooseTimer = _timer.value.userTimer,
+                        userChooseTimer = _timer.value.durationMinutes,
                         remainingOnSaveMillis = remaining,
                         finishSession = 0L,
                         stateSession = StateSession.PAUSED
@@ -210,7 +212,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
 
             enqueueSave(
                 SavedSession(
-                    userChooseTimer = _timer.value.userTimer,
+                    userChooseTimer = _timer.value.durationMinutes,
                     remainingOnSaveMillis = remaining,
                     finishSession = finishRestoreTime,
                     stateSession = StateSession.RUNNING
@@ -234,7 +236,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
             )
 
             val session = SavedSession(
-                userChooseTimer = _timer.value.userTimer,
+                userChooseTimer = _timer.value.durationMinutes,
                 remainingOnSaveMillis = _timer.value.remainingMillis,
                 finishSession = 0L,
                 stateSession = StateSession.CANCELLED
@@ -251,7 +253,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
             return
         }
 
-        val earnedXp = rewardXp(_timer.value.userTimer)
+        val earnedXp = rewardXp(_timer.value.durationMinutes)
 
         val result = CompletableDeferred<Int?>()
 
@@ -304,7 +306,7 @@ class PomodoroViewModel(app: Application): AndroidViewModel(app) {
         timerJob?.cancel()
         timerJob = null
 
-        _timer.value = TimerProgress(userTimer = minutes)
+        _timer.value = TimerProgress(durationMinutes = minutes)
 
         enqueueSave(
             SavedSession(

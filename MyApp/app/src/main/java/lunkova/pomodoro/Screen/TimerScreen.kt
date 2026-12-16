@@ -23,7 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import lunkova.pomodoro.PomodoroViewModel
 import lunkova.pomodoro.data.StateSession
-import lunkova.pomodoro.rewardXp
+import lunkova.pomodoro.data.rewardXp
 
 private val BackgroundColor = Color(0xFF3C444D)
 private val CardRed = Color(0xFF850F0E)
@@ -38,7 +38,7 @@ fun TimerScreen(viewModel: PomodoroViewModel,
     val timerState by viewModel.timer.collectAsStateWithLifecycle()
 
     val remainingMillis = timerState.remainingMillis
-    val totalMillis = timerState.userTimer * 60_000L
+    val totalMillis = timerState.durationMinutes * 60_000L
 
     val remainingSeconds = (remainingMillis + 999L) / 1000L
 
@@ -107,7 +107,7 @@ fun TimerScreen(viewModel: PomodoroViewModel,
                         )
                 ) {
                     Text(
-                        text = "+${rewardXp(timerState.userTimer)} XP",
+                        text = "+${rewardXp(timerState.durationMinutes)} XP",
                         color = Color.White,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold

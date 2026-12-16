@@ -23,6 +23,7 @@ import lunkova.pomodoro.Screen.TimerScreen
 import lunkova.pomodoro.Timer.FocusSettings
 import lunkova.pomodoro.data.Level
 import lunkova.pomodoro.data.StateSession
+import lunkova.pomodoro.data.rewardXp
 import lunkova.pomodoro.ui.theme.Pomodor0QuestTheme
 
 class MainActivity : ComponentActivity() {
@@ -30,7 +31,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        enableEdgeToEdge()
+            enableEdgeToEdge()
 
         setContent {
             Pomodor0QuestTheme {
@@ -72,8 +73,8 @@ class MainActivity : ComponentActivity() {
 
                     if (timerState.stateSession == StateSession.COMPLETED) {
                         ResultScreen(
-                            minutes = timerState.userTimer,
-                            earnedXp = rewardXp(timerState.userTimer),
+                            minutes = timerState.durationMinutes,
+                            earnedXp = rewardXp(timerState.durationMinutes),
                             totalXp = userProgress.totalXp,
                             onBackClick = {
                                 pomodoroViewModel.closeCompletedSession()

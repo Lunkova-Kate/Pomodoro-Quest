@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
-import lunkova.pomodoro.rewardXp
+import lunkova.pomodoro.data.rewardXp
 
 @Composable
 fun FocusTimePicker(

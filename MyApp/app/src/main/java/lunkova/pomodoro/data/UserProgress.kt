@@ -1,4 +1,4 @@
-package lunkova.pomodoro
+package lunkova.pomodoro.data
 
 data class UserProgress(
 //        val name: String,
