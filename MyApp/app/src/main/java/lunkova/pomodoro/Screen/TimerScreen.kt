@@ -22,7 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import lunkova.pomodoro.PomodoroViewModel
-import lunkova.pomodoro.StateSession
+import lunkova.pomodoro.data.StateSession
 import lunkova.pomodoro.rewardXp
 
 private val BackgroundColor = Color(0xFF3C444D)

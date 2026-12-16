@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import lunkova.pomodoro.Timer.TimerProgress
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.CompletableDeferred
+import lunkova.pomodoro.data.StateSession
 
 class PomodoroViewModel(app: Application): AndroidViewModel(app) {
     private val _timer = MutableStateFlow(TimerProgress())

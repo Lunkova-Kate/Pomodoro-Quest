@@ -17,7 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import lunkova.pomodoro.Level
+import lunkova.pomodoro.data.Level
 
 private val BackgroundColor = Color(0xFF3C444D)
 private val CardRed = Color(0xFF850F0E)

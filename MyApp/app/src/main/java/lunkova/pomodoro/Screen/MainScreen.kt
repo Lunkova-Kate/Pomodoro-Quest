@@ -38,8 +38,8 @@ import lunkova.pomodoro.Timer.FocusTimePicker
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import lunkova.pomodoro.Level
-import lunkova.pomodoro.Rank
+import lunkova.pomodoro.data.Level
+import lunkova.pomodoro.data.Rank
 
 private val DarkRed = Color(0xFF3D0807)
 private val PasteDarklPink = Color(0xFFAD797D)

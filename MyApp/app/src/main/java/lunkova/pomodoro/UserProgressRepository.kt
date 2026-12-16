@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import lunkova.pomodoro.data.StateSession
 import java.io.IOException
 
 private val Context.userDataStore by preferencesDataStore(

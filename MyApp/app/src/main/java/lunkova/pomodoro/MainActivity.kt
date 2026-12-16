@@ -21,6 +21,8 @@ import lunkova.pomodoro.Screen.MainScreen
 import lunkova.pomodoro.Screen.ResultScreen
 import lunkova.pomodoro.Screen.TimerScreen
 import lunkova.pomodoro.Timer.FocusSettings
+import lunkova.pomodoro.data.Level
+import lunkova.pomodoro.data.StateSession
 import lunkova.pomodoro.ui.theme.Pomodor0QuestTheme
 
 class MainActivity : ComponentActivity() {
