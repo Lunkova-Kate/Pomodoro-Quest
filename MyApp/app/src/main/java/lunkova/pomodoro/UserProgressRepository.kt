@@ -42,15 +42,6 @@ class UserProgressRepository(
             preferences[TOTAL_XP] ?: 0
         }
 
-    suspend fun addXp(amount: Int): Int {
-        val updatedPreferences = context.userDataStore.edit { preferences ->
-            val currentXp = preferences[TOTAL_XP] ?: 0
-
-            preferences[TOTAL_XP] = currentXp + amount
-        }
-
-        return updatedPreferences[TOTAL_XP] ?: 0
-    }
 
     suspend fun completeSessionIfRunning(earnedXp: Int): Int? {
         var newTotalXp: Int? = null
